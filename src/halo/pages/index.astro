@@ -1,0 +1,38 @@
+---
+import Studio from "../Studio";
+import { Font } from "astro:assets";
+import { readFileSync } from "node:fs";
+import "../studio.css";
+const avatar =
+  "data:image/webp;base64," +
+  readFileSync("src/halo/public/halo/milo.webp").toString("base64");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Halo — Assistant builder</title>
+    <meta
+      name="description"
+      content="Design, train and test a customer support assistant with your own answers, then export it to your website."
+    />
+    {
+      Astro.site && (
+        <link rel="canonical" href={new URL("/", Astro.site).href} />
+      )
+    }
+    <Font cssVariable="--font-primary" preload />
+    <link rel="preload" href="/halo/sky.webp" as="image" />
+    <link rel="icon" href="/halo/mark.svg" />
+  </head>
+  <body>
+    <Studio client:load avatar={avatar} />
+    <noscript
+      >Enable JavaScript to customize, test and export your assistant.</noscript
+    >
+  </body>
+</html>

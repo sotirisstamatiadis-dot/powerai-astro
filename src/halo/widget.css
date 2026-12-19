@@ -1,0 +1,347 @@
+:host {
+  display: block;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+.frame {
+  --r: 21px;
+  --b: 17px;
+  --chip: 24px;
+  color: #191928;
+  font:
+    400 15px/1.49 var(--font-primary, Inter),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  text-align: left;
+  letter-spacing: -0.012em;
+}
+.square {
+  --r: 9px;
+  --b: 7px;
+  --chip: 7px;
+}
+.preview {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.installed {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 2147483640;
+}
+.installed[data-position="left"] {
+  left: 18px;
+  right: auto;
+}
+.preview[data-position="left"] {
+  justify-content: flex-start;
+}
+.installed .box {
+  height: min(550px, calc(100dvh - 36px));
+  width: min(380px, calc(100vw - 36px));
+}
+.box {
+  background: white;
+  border-radius: var(--r);
+  box-shadow:
+    0 18px 50px #3426772b,
+    0 3px 11px #32296818;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.head {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  color: white;
+  padding: 19px 18px 19px 21px;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--tone), white 10%),
+    var(--tone) 60%,
+    color-mix(in srgb, var(--tone), #371278 16%)
+  );
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.head:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 255px;
+  height: 220px;
+  right: -89px;
+  top: -150px;
+  box-shadow:
+    0 0 0 15px #ffffff08,
+    0 0 0 33px #fff1,
+    0 0 0 54px #ffffff08;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+.avatar,
+.small {
+  object-fit: cover;
+  background: #e6e2fc;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+}
+.avatar {
+  border: 2px solid #ffffff99;
+}
+.identity {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.identity strong {
+  font-weight: 600;
+  display: block;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.status {
+  font-size: 13px;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+  margin-top: 3px;
+}
+.status:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #67fabe;
+  border-radius: 50%;
+}
+.plain {
+  width: 28px;
+  height: 32px;
+  border-radius: 9px;
+  position: relative;
+  z-index: 1;
+}
+.plain svg {
+  width: 18px;
+  height: 18px;
+}
+.plain:last-child svg {
+  width: 22px;
+  height: 22px;
+}
+.plain:hover {
+  background: #ffffff24;
+}
+.feed {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 23px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overscroll-behavior: contain;
+}
+.row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-end;
+  flex: none;
+}
+.small {
+  width: 31px;
+  height: 31px;
+}
+.bubble {
+  border-radius: var(--b) var(--b) var(--b) 5px;
+  background: #f3f4f8;
+  color: #292b39;
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-width: 81%;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.mine {
+  justify-content: flex-end;
+}
+.mine .bubble {
+  border-radius: var(--b) var(--b) 5px var(--b);
+  background: var(--tone);
+  color: white;
+}
+.prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-end;
+  margin-top: 6px;
+}
+.prompt {
+  gap: 9px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: var(--chip);
+  padding: 10px 15px;
+  font-size: 14px;
+  background: color-mix(in srgb, var(--tone), white 97%);
+  border: 1px solid color-mix(in srgb, var(--tone), white 65%);
+  color: color-mix(in srgb, var(--tone), black 10%);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.prompt svg {
+  width: 17px;
+  height: 17px;
+}
+.prompt:hover {
+  background: color-mix(in srgb, var(--tone), white 90%);
+}
+.foot {
+  flex-shrink: 0;
+  padding: 12px 17px 15px;
+}
+.composer {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #e0e1e9;
+  padding: 7px 8px 7px 15px;
+  border-radius: var(--b);
+  box-shadow: 0 2px 6px #10163206;
+}
+.composer:focus-within {
+  border-color: var(--tone);
+}
+input {
+  flex: 1;
+  outline: none;
+  font-size: 14px;
+  width: 50%;
+}
+input::placeholder {
+  color: #707487;
+}
+.send,
+.launcher {
+  color: white;
+  background: var(--tone);
+  border-radius: calc(var(--b) * 0.68);
+  width: 35px;
+  height: 35px;
+}
+.send svg {
+  width: 18px;
+  height: 18px;
+}
+.launcher {
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  box-shadow: 0 5px 25px #211a4d33;
+}
+.launcher svg {
+  width: 26px;
+  height: 26px;
+}
+.signature {
+  color: #6b6d80;
+  font-size: 12px;
+  text-align: center;
+  padding-top: 12px;
+  line-height: 1.2;
+}
+.signature strong {
+  font-weight: 600;
+  color: #65657b;
+}
+@media (max-width: 520px) {
+  input {
+    font-size: 16px;
+  }
+  .feed {
+    padding: 18px 14px 10px;
+  }
+  .head {
+    padding: 15px;
+  }
+  .bubble {
+    font-size: 14px;
+  }
+}
+
+.light-tone :is(.head, .mine .bubble, .send, .launcher) {
+  color: #11111b;
+}
+.light-tone .head {
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--tone), white 18%),
+    var(--tone)
+  );
+}
+.light-tone .prompt {
+  color: color-mix(in srgb, var(--tone), black 62%);
+  border-color: color-mix(in srgb, var(--tone), black 28%);
+}
+.light-tone .status:before {
+  background: #087550;
+}
+.light-tone .composer:focus-within {
+  border-color: #222236;
+}

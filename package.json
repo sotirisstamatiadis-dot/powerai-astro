@@ -1,20 +1,23 @@
 {
   "name": "powerai-astro",
   "version": "1.0.1",
-  "description": "Power AI - Astro theme",
+  "description": "Halo assistant builder, based on PowerAI Astro",
   "author": "Sitepins",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"node scripts/themeGenerator.js --watch\" \"astro dev\"",
-    "build": "node scripts/themeGenerator.js && node scripts/jsonGenerator.js && astro build",
-    "preview": "astro preview",
+    "dev": "astro dev --config astro.halo.mjs --ignore-lock",
+    "build": "astro build --config astro.halo.mjs",
+    "preview": "astro preview --config astro.halo.mjs",
     "check": "astro check",
     "format": "prettier -w ./src",
     "deploy:cf-workers": "npm run build && wrangler deploy",
     "preview:cf-workers": "npm run build && wrangler dev",
     "test": "node --test tests/*.test.mjs",
-    "test:build": "node --test tests/build-smoke.mjs"
+    "test:build": "node --test tests/halo-build.mjs",
+    "dev:template": "concurrently \"node scripts/themeGenerator.js --watch\" \"astro dev --ignore-lock\"",
+    "build:template": "node scripts/themeGenerator.js && node scripts/jsonGenerator.js && astro build",
+    "test:template": "node --test tests/build-smoke.mjs"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
