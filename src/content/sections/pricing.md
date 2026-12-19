@@ -1,8 +1,8 @@
 ---
 enable: true
-title: Flexible Pricing for Every Stage
+title: Example Pricing Plans
 badge: Pricing Plans
-offer_yearly: 35% Off
+offer_yearly: 2 months free
 pricing_plans:
   - name: Standard
     content: Create, edit, and refine with AI support
@@ -28,9 +28,9 @@ pricing_plans:
         include: false
 
     button:
-      label: Purchase Now
+      label: Coming soon
       link: /contact
-      enable: true
+      enable: false
   - name: Professional
     content: Your Al companion for flawless writing
     highlighted: true
@@ -56,9 +56,9 @@ pricing_plans:
         include: false
 
     button:
-      label: Purchase Now
+      label: Coming soon
       link: /contact
-      enable: true
+      enable: false
   - name: Enterprise
     content: Al-enhanced writing, made effortless.
     price:
@@ -67,7 +67,7 @@ pricing_plans:
         prefix: $
         suffix: /month
       yearly:
-        number: 549
+        number: 3390
         prefix: $
         suffix: /year
     features:
@@ -83,7 +83,7 @@ pricing_plans:
         include: true
 
     button:
-      label: Purchase Now
+      label: Coming soon
       link: /contact
-      enable: true
+      enable: false
 ---

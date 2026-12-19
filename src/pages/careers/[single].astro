@@ -1,11 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
 import MainContainer from "@/components/MainContainer.astro";
-import config from "@/config/config.json";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { render } from "astro:content";
-
-const { apply_form_action } = config.params;
 
 export async function getStaticPaths() {
   const careers = await getSinglePage("careers");
@@ -129,26 +126,8 @@ const jobInfoCards = [
         <div class="flex flex-col lg:flex-row gap-12 items-start">
           <div class="lg:w-85 shrink-0 order-last lg:order-first w-full">
             <div class="bg-card/30 border border-border/10 rounded-3xl p-8 sticky top-24">
-              <form action={apply_form_action} method="post" enctype="multipart/form-data" class="flex flex-col gap-10">
-                <div class="flex flex-col gap-5">
-                  <p class="font-medium text-h6 text-text">Apply for the position</p>
-                  <div class="flex flex-col gap-5">
-                    <input type="text" name="name" placeholder="Name" required class="w-full bg-card/30 backdrop-blur-sm border border-border/6 rounded-full px-7 py-3 text-gray placeholder:text-gray focus:outline-none focus:border-primary/50" />
-                    <input type="email" name="email" placeholder="Email" required class="w-full bg-card/30 backdrop-blur-sm border border-border/6 rounded-full px-7 py-3 text-gray placeholder:text-gray focus:outline-none focus:border-primary/50" />
-                    <input type="tel" name="phone" placeholder="Phone" class="w-full bg-card/30 backdrop-blur-sm border border-border/6 rounded-full px-7 py-3 text-gray placeholder:text-gray focus:outline-none focus:border-primary/50" />
-                    <label for="cv-upload" class="w-full bg-card/30 backdrop-blur-sm border border-dashed border-border/6 rounded-full px-7 py-3 text-gray hover:border-primary/50 transition-colors duration-200 flex items-center gap-2.5 cursor-pointer">
-                      <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
-                      </svg>
-                      Upload your cv
-                    </label>
-                    <input id="cv-upload" type="file" name="cv" accept=".pdf,.doc,.docx" required class="hidden" />
-                    <textarea name="message" placeholder="Why are you applying?" rows="4" required class="w-full bg-card/30 backdrop-blur-sm border border-border/6 rounded-2xl px-7 py-3 text-gray placeholder:text-gray focus:outline-none focus:border-primary/50 resize-none" />
-                    <input type="hidden" name="position" value={title} />
-                  </div>
-                </div>
-                <button type="submit" class="w-full btn btn-primary">Apply Now</button>
-              </form>
+              <h2 class="font-medium text-h6 text-text">Applications unavailable</h2>
+              <p class="text-gray mt-4">This is a sample job listing. Applications and CV uploads are not accepted in this preview.</p>
             </div>
           </div>
           <div class="flex-1 min-w-0 border-l border-border/6 lg:pl-12">

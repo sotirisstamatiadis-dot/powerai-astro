@@ -2,7 +2,7 @@
 title: "Changelog"
 meta_title: "Changelog"
 description: "this is meta description"
-image: "/images/image-placeholder.png"
+image: "/images/og-image.png"
 draft: false
 page_header:
   badge: "Changelog"

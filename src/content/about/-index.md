@@ -2,7 +2,7 @@
 title: "About Us"
 meta_title: "About"
 description: "this is meta description"
-image: "/images/image-placeholder.png"
+image: "/images/og-image.png"
 draft: false
 page_header:
   title: |

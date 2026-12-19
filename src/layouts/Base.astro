@@ -28,6 +28,9 @@ export interface Props {
 
 const { title, meta_title, description, image, noindex, canonical } =
   Astro.props;
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonicalUrl = canonical || pageUrl;
+const shareImage = Astro.site ? new URL(image || config.metadata.meta_image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -76,10 +79,10 @@ const { title, meta_title, description, image, noindex, canonical } =
     </title>
 
     <!-- canonical url -->
-    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
+    {canonicalUrl && !noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- noindex robots -->
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {(noindex || !Astro.site) && <meta name="robots" content="noindex,nofollow" />}
 
     <!-- meta-description -->
     <meta
@@ -108,10 +111,7 @@ const { title, meta_title, description, image, noindex, canonical } =
       )}
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content={`${config.site.base_url}/${Astro.url.pathname.replace("/", "")}`}
-    />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
 
     <!-- twitter-title -->
     <meta
@@ -130,20 +130,10 @@ const { title, meta_title, description, image, noindex, canonical } =
     />
 
     <!-- og-image -->
-    <meta
-      property="og:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
+    {shareImage && <meta property="og:image" content={shareImage} />}
 
     <!-- twitter-image -->
-    <meta
-      name="twitter:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
-    />
+    {shareImage && <meta name="twitter:image" content={shareImage} />}
     <meta name="twitter:card" content="summary_large_image" />
     <ClientRouter />
   </head>

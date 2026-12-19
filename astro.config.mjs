@@ -1,4 +1,5 @@
 import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -44,9 +45,12 @@ const fontsConfig = Object.entries(theme.fonts.font_family)
     };
   });
 
+// Public deployment URL is optional for local previews.
+const siteUrl = process.env.SITE_URL || config.site.base_url || undefined;
+
 // https://astro.build/config
 export default defineConfig({
-  site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
+  site: siteUrl,
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
   image: { service: sharp() },
@@ -57,7 +61,7 @@ export default defineConfig({
   fonts: fontsConfig,
   integrations: [
     react(),
-    sitemap(),
+    ...(siteUrl ? [sitemap({ filter: (page) => !/\/(login|sign-up)\/?$/.test(page) })] : []),
     AutoImport({
       imports: [
         "@/shortcodes/Button",
@@ -72,7 +76,7 @@ export default defineConfig({
     mdx(),
   ],
   markdown: {
-    remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
+    processor: unified({ remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]] }),
     shikiConfig: { theme: "one-dark-pro", wrap: true },
   },
 });

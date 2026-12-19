@@ -1,5 +1,6 @@
 import { slug } from "github-slugger";
 import { marked } from "marked";
+import sanitizeHtml from "sanitize-html";
 
 // slugify
 export const slugify = (content: string) => {
@@ -8,10 +9,17 @@ export const slugify = (content: string) => {
 
 // markdownify
 export const markdownify = (content: string, div?: boolean) => {
-  const markdownContent: any = div
-    ? marked.parse(content)
-    : marked.parseInline(content);
-  return { __html: markdownContent };
+  const markdownContent = div
+    ? marked.parse(content, { async: false })
+    : marked.parseInline(content, { async: false });
+  return {
+    __html: sanitizeHtml(markdownContent, {
+      allowedTags: [...sanitizeHtml.defaults.allowedTags, "mark"],
+      allowedAttributes: { a: ["href", "title"], code: ["class"] },
+      allowedSchemes: ["http", "https", "mailto"],
+      allowProtocolRelative: false,
+    }),
+  };
 };
 
 // humanize
