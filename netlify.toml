@@ -1,6 +1,14 @@
 [build]
 publish = "dist"
-command = "yarn build"
+command = "npm run build"
 
 [build.environment]
-NODE_VERSION = "22.20.0"
+NODE_VERSION = "24.24.0"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"

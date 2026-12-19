@@ -1,5 +1,6 @@
 ---
 import Badge from "@/components/Badge.astro";
+import { markdownify } from "@/lib/utils/textConverter";
 interface Props {
   data: any;
 }
@@ -14,7 +15,7 @@ const { enable, badge, title, images } = data;
         <div class="container-padding-y container-padding-x">
           <div id={`gallery-header-${Math.random().toString(36).slice(2,8)}`} style="opacity:0" class="text-center mb-14">
             {badge && <Badge>{badge}</Badge>}
-            <h2 class="text-h1 font-medium lg:w-4/5 mx-auto" set:html={title} />
+            <h2 class="text-h1 font-medium lg:w-4/5 mx-auto" set:html={markdownify(title).__html} />
           </div>
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-2.5 grid-rows-5">
             {images.map((image: string, index: number) => {

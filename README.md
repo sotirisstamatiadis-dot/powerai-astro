@@ -98,39 +98,49 @@
 | Video Modal              |                                      |                    |
 
 
-## 🔗 Main Technology Stacks
+## 🔗 Main Technology Stack
 
-*   **astro** v6.0.4
-*   **tailwind** v4.2.1
-*   **react** v19.2.4
-*   **vite** v8.0.0
-*   **typescript** v5.9.3
-*   **mdx** (@astrojs/mdx) v5.0.0
-*   **motion** (framer-motion) v12.0.0
-*   **prettier** v3.8.1
-*   **wrangler** v4.73.0 _(for Cloudflare Workers deployment)_
-*   **date-fns** v4.1.0
-*   **marked** v17.0.4
-*   **sharp** v0.34.5
-*   **react-icons** v5.6.0
+Astro 7, React 19, Tailwind CSS 4, TypeScript, Vite 8, MDX, Motion, and Sharp.
+Exact resolved versions are recorded in `package-lock.json`.
 
 ## 🚀 Getting Started
 
 ### How to get started
 
 - Download or clone the repository from GitHub
-- Run `yarn install` to install dependencies
-- Run `yarn run dev` to start the local development server
-- Update `src/config/config.json` with your site name, base URL, and favicon
+- Run `npm ci` to install dependencies
+- Run `npm run dev` to start the local development server
+- Update `src/config/config.json` with your site name and favicon; set the public HTTPS address with `SITE_URL` (or `site.base_url`) at build time
 - Edit `src/config/theme.json` to set your brand colors and fonts
 - Replace placeholder content in `src/content/` with your own pages, posts, and case studies
-- Run `yarn run build` and deploy to Cloudflare Workers, Netlify, or your preferred platform
+- Run `npm run build` and deploy to Cloudflare Workers, Netlify, or your preferred platform
+
+### Development preview and checks
+
+This repository is a static frontend preview, not a working SaaS service. Authentication,
+contact, career applications and newsletter submissions are disabled until secure
+backend services are implemented. Example prices are illustrative only. Do not collect
+credentials, payment details or personal documents with this version.
+
+```sh
+npm ci
+npm test
+npm run check
+npm run build
+npm run test:build
+```
+
+Without a configured public site URL, generated pages request no indexing and robots.txt
+disallows crawling. Configure your own HTTPS site URL before a public launch, and replace
+placeholder marketing claims and legal copy. Third-party comments and analytics are disabled
+by default. The HTML sanitizer covers the Markdown utility; editable MDX remains trusted
+repository code and must not accept untrusted user submissions.
 
 ### 📦 Dependencies
 
-- astro v5.15+
-- node v22.0+
-- yarn v1.22+
+- Astro v7
+- Node v24.24.0 (see .nvmrc)
+- npm (use the committed package-lock.json)
 - tailwind v4+
 
 ## 🚀 Deployment
@@ -156,13 +166,13 @@ npm install -g wrangler
 wrangler login
 
 # Deploy to production
-yarn deploy:cf-workers
+npm run deploy:cf-workers
 ```
 
 #### Preview Locally with Cloudflare
 
 ```bash
-yarn preview:cf-workers
+npm run preview:cf-workers
 ```
 
 This will start a local development server that mimics the Cloudflare Workers environment.
@@ -188,10 +198,7 @@ Deploy using Docker containers for consistent environments.
 
 ```bash
 docker build -t powerai-astro .
-# or
-# docker build --build-arg INSTALLER=npm -t powerai-astro .
-# or
-# docker build --build-arg INSTALLER=pnpm -t powerai-astro .
+# For a public deployment, pass --build-arg SITE_URL=https://your-domain.example
 
 docker run -p 3000:80 powerai-astro
 # or

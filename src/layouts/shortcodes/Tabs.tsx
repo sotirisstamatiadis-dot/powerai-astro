@@ -1,4 +1,4 @@
-import { marked } from "marked";
+import { markdownify } from "@/lib/utils/textConverter";
 import React, { useEffect, useRef, useState } from "react";
 
 const Tabs = ({ children }: { children: React.ReactElement }) => {
@@ -59,9 +59,7 @@ const Tabs = ({ children }: { children: React.ReactElement }) => {
         <div
           className={active === i ? "tab-content block px-5" : "hidden"}
           key={i}
-          dangerouslySetInnerHTML={{
-            __html: marked.parse(item.children),
-          }}
+          dangerouslySetInnerHTML={markdownify(item.children, true)}
         />
       ))}
     </div>

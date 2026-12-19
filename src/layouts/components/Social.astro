@@ -31,7 +31,7 @@ const svgMap: Record<string, string> = {
         class="inline-block hover:scale-110 transition-transform duration-200"
       >
         <span class="sr-only">{social.name}</span>
-        <Fragment set:html={svgMap[social.icon] ?? `<span>${social.name}</span>`} />
+        {svgMap[social.icon] ? <Fragment set:html={svgMap[social.icon]} /> : <span>{social.name}</span>}
       </a>
     </li>
   ))}

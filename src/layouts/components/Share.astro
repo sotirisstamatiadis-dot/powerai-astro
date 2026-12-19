@@ -1,5 +1,4 @@
 ---
-import config from "@/config/config.json";
 interface Props {
   title: string;
   description?: string;
@@ -7,14 +6,16 @@ interface Props {
   className?: string;
 }
 const { title, description, slug, className } = Astro.props;
-const { base_url } = config.site;
+const shareUrl = Astro.site ? encodeURIComponent(new URL(slug, Astro.site).href) : "";
+const encodedTitle = encodeURIComponent(title);
+const encodedDescription = encodeURIComponent(description || "");
 ---
 
-<ul class={className}>
+{shareUrl && <ul class={className}>
   <li class="inline-block">
     <a
       aria-label="facebook share button"
-      href={`https://facebook.com/sharer/sharer.php?u=${base_url}/${slug}`}
+      href={`https://facebook.com/sharer/sharer.php?u=${shareUrl}`}
       target="_blank"
       rel="noreferrer noopener"
     >
@@ -24,7 +25,7 @@ const { base_url } = config.site;
   <li class="inline-block">
     <a
       aria-label="twitter share button"
-      href={`https://twitter.com/intent/tweet/?text=${title}&amp;url=${base_url}/${slug}`}
+      href={`https://twitter.com/intent/tweet/?text=${encodedTitle}&url=${shareUrl}`}
       target="_blank"
       rel="noreferrer noopener"
     >
@@ -34,7 +35,7 @@ const { base_url } = config.site;
   <li class="inline-block">
     <a
       aria-label="linkedin share button"
-      href={`https://www.linkedin.com/shareArticle?mini=true&url=${base_url}/${slug}&title=${title}&summary=${description}&source=${base_url}`}
+      href={`https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}&title=${encodedTitle}&summary=${encodedDescription}`}
       target="_blank"
       rel="noreferrer noopener"
     >
@@ -44,11 +45,11 @@ const { base_url } = config.site;
   <li class="inline-block">
     <a
       aria-label="pinterest share button"
-      href={`https://pinterest.com/pin/create/button/?url=${base_url}/${slug}&media=&description=${description}`}
+      href={`https://pinterest.com/pin/create/button/?url=${shareUrl}&media=&description=${encodedDescription}`}
       target="_blank"
       rel="noreferrer noopener"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
     </a>
   </li>
-</ul>
+</ul>}
